@@ -24,8 +24,10 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Aside />
-        {children}
+        <div className="app-container">
+          <Aside />
+          {children}
+        </div>
       </body>
     </html>
   );
