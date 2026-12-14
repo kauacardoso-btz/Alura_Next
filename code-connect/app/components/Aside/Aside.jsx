@@ -1,0 +1,10 @@
+import React from 'react'
+import styles from './aside.module.css'
+
+export const Aside = () => {
+    return (
+        <aside className={styles.aside}>
+            <img src="/logo.png" alt="Logo Code Connect" />
+        </aside>
+    )
+}
