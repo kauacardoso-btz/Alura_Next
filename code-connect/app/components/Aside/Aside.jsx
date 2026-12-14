@@ -7,7 +7,7 @@ export const Aside = () => {
         <aside className={styles.aside}>
             {/* <img src="/logo.png" alt="Logo Code Connect" /> */}
             <Image
-                src='/logo.png'
+                src='/logo1.png'
                 alt='Logo da Code Connect'
                 width={70}
                 height={70}
