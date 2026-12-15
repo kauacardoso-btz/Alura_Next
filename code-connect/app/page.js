@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { CardPost } from "./components/CardPost/CardPost";
 import logger from "./logger";
 import styles from './page.module.css'
+import { Suspense } from "react";
 
 async function getAllPosts(page) {
   "use cache"
@@ -16,12 +18,26 @@ async function getAllPosts(page) {
   return response.json()
 }
 
-export default async function Home() {
-  const { data: posts } = await getAllPosts(1)
+export default function Home({ searchParams }) {
+  return (
+    <Suspense fallback={<p>Carregando posts...</p>}>
+      <PostList searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function PostList({ searchParams }) {
+  const { page = "1" } = await searchParams;
+  const { data: posts, prev, next } = await getAllPosts(page);
 
   return (
     <main className={styles.grid}>
-      {posts.map(post => <CardPost post={post} key={post.id} />)}
+      {posts.map((post) => (
+        <CardPost post={post} key={post.id} />
+      ))}
+
+      {prev && <Link href={`/?page=${prev}`}>Página anterior</Link>}
+      {next && <Link href={`/?page=${next}`}>Próxima página</Link>}
     </main>
   );
 }
