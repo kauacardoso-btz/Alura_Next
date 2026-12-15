@@ -1,4 +1,5 @@
 import { CardPost } from "./components/CardPost/CardPost";
+import logger from "./logger";
 
 const post = {
   "id": 1,
@@ -21,9 +22,10 @@ async function getAllPosts() {
   const response = await fetch('http://localhost:3042/posts')
 
   if (!response.ok) {
-    console.log('Erro');
+    logger.error('Ocorreu um erro!')
   }
 
+  logger.info('Posts obtidos com sucesso!')
   return response.json()
 }
 
