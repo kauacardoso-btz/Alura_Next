@@ -1,9 +1,10 @@
 import Image from 'next/image'
 import React from 'react'
+import styles from './avatar.module.css'
 
 export const Avatar = ({ name, imageSrc }) => {
     return (
-        <ul>
+        <ul className={styles.avatar}>
             <li>
                 <Image
                     src={imageSrc}
