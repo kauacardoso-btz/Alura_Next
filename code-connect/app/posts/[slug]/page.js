@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import logger from "../../logger";
+import { remark } from 'remark';
+import html from 'remark-html';
 
 async function getPostBySlug(slug) {
   "use cache";
@@ -15,7 +17,18 @@ async function getPostBySlug(slug) {
   logger.info("Post obtido com sucesso!");
   const data = await response.json();
 
-  return data[0] ?? null;
+  const post = data[0] ?? null;
+
+  if (post != null) {
+    const processedContent = await remark()
+      .use(html)
+      .process(post.markdown);
+    var contentHtml = processedContent.toString();
+  }
+
+  post.markdown = contentHtml
+
+  return post
 }
 
 export default function PagePost({ params }) {
@@ -34,5 +47,12 @@ async function PostContent({ params }) {
     return <h1 style={{ color: "white" }}>Post não encontrado</h1>;
   }
 
-  return <h1 style={{ color: "white" }}>{post.title}</h1>;
+  return (
+    <>
+      <h1 style={{ color: "white" }}>{post.title}</h1>
+      <div
+        style={{ padding: 16, background: 'white' }}
+        dangerouslySetInnerHTML={{ __html: post.markdown }}
+      />
+    </>);
 }
